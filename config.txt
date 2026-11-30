@@ -3,11 +3,10 @@
 # Las claves obligatorias que se deben utilizar son las siguientes:
 
 
-
-WIDTH=20
-HEIGHT=15
+WIDTH =25
+HEIGHT=20
 ENTRY=0,0
-EXIT=19,14
+EXIT=19,19
 OUTPUT_FILE=maze.txt
 PERFECT=False
-SEED=4
+# SEED= 25
