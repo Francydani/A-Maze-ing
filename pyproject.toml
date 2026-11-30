@@ -3,8 +3,8 @@ requires = ["setuptools>=61", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "maze_generator"
-version = "0.1"
+name = "mazegen"
+version = "1.0.0"
 description = "A module for maze generation"
 readme = "README.md"
 license-files = ["LICENSE.md"]
