@@ -1,3 +1,6 @@
+"""
+Library for colour themes.
+"""
 
 RESET = "\033[0m"
 
@@ -72,26 +75,31 @@ THEMES_42: list[dict[str, str]] = [
     {
         "name": "Pinck",
         "block_42": CL_PINK,
-        "fund_42": CL_FUCHSIA,
+        "fund_42": "\033[48;5;128m",
     },
     {
-        "name": "black",
+        "name": "Black",
         "block_42": CL_BLACK,
         "fund_42": CL_DARK_GRAY,
     },
     {
-        "name": "RED",
+        "name": "Red",
         "block_42": CL_RED,
         "fund_42": CL_WINE_RED,
     },
     {
-        "name": "WHITE",
+        "name": "White",
         "block_42": CL_WHITE,
         "fund_42": CL_GRAY,
     },
     {
-            "name": "WHITE",
-            "block_42": CL_WHITE,
-            "fund_42": CL_GRAY,
+        "name": "Green",
+        "block_42": CL_GREEN,
+        "fund_42": CL_BLACK,
+    },
+    {
+        "name": "Red_Ligth",
+        "block_42": CL_LIGHT_RED,
+        "fund_42": CL_WHITE,
     },
 ]

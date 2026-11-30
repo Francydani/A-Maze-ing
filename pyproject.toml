@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "maze_generator"
+version = "0.1"
+description = "A module for maze generation"
+readme = "README.md"
+license-files = ["LICENSE.md"]
+authors = [
+    {name = "patperez", email = "patperez@student.42urduliz.com"},
+    {name = "francysa", email = "francysa@student.42urduliz.com"},
+]
+
+[tool.setuptools.dependencies]
+python = "^3.10"
+flake8 = "^7.0.0"
+mypy = "^1.8.0"
+
+
+[tool.setuptools.packages.find]
+include = ["maze_generator*"]

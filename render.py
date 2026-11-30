@@ -1,11 +1,18 @@
-#!/usr/bin/env python3
-
-
 def get_path_coords(
         entry: tuple[int, int], path: str
 ) -> set[tuple[int, int]]:
     """
-    Convierte una ruta de direcciones ('N', 'E', 'S', 'O') en coordenadas.
+    Converts a path of cardinal directions ('N'. 'E', 'S', 'W') into
+    coordinates.
+
+    Arguments:
+        entry (tuple of ints): Coordinates (x, y) of the starting point
+            of the solution path.
+        path (str): Representation in cardinal directions ('N', 'E', 'S', 'W')
+            of the solution path.
+
+    Returns:
+        set of tuples of ints: Coordinates (x, y) of the complete path.
     """
     x, y = entry
     coords: set[tuple[int, int]] = set()
@@ -28,17 +35,30 @@ def render_ascii(
         exit_post: tuple[int, int],
         theme: dict[str, str],
         theme_42: dict[str, str],
-        path: str = "",
-        show_path: bool = False) -> None:
-    """Dibuja el laberinto en la terminal usando caracteres ASCII.
+        path: str,
+        show_path: bool) -> None:
+    """
+    Paints the maze on terminal using ASCII character rendering.
 
-    Recorre la matriz de máscaras de bits fila por fila, mostrando las
-    paredes externas e internas junto con la entrada y la salida.
+    Runs through the bit mask grid row by row, drawing the external and
+    internal walls, the entry and exit points, and the 42 pattern block.
 
-    Args:
-        grid: Matriz bidimensional con los valores enteros de las paredes.
-        entry: Coordenadas (x, y) de la entrada del laberinto.
-        exit_post: Coordenadas (x, y) de la salida del laberinto.
+    Arguments:
+        grid (list of lists of ints): 2D list that represents the initial
+            grid for the creation of the maze. The ints represent the wall
+            values of each cell.
+        entry (tuple of two ints): Coordinates (x, y) of the starting point
+            of the solution path.
+        exit_post (tuple of two ints): Coordinates (x, y) of the exit point of
+            the solution path.
+        theme (dict of str keys and values): Dictionary with the colour themes
+            of the maze.
+        theme_42 (dict of str keys and values): Dictionary with the colour
+            themes of the 42 pattern.
+        path (str): Representation in cardinal directions ('N', 'E', 'S', 'W')
+            of the solution path.
+        show_path (bool): Flag that indicates whether the solution is drawn or
+            not
     """
     color = theme["wall"]
     entry_sq = theme["entry"]
@@ -49,17 +69,16 @@ def render_ascii(
     path_theme = theme["path"]
     fund_42 = theme_42["fund_42"]
 
-    # coordenadas del camino
+    # path coordinates (if the path is flagged to be displayed)
     path_coords = get_path_coords(entry, path) if show_path else set()
-    # ruta completa
+    # complete route joining coordinates, entry, and exit
     route_nodes = path_coords | {entry, exit_post} if show_path else set()
-    # mantiene la parte superior el laberinto cada vez que pinta
 
     for y, row in enumerate(grid):
         top_line = ""
         mid_line = ""
         for x, cell in enumerate(row):
-            # nos aseguramos de definir las celdas
+            # 42 pattern block detection
             is_42 = (cell == 15)
             top_42 = (y > 0 and grid[y - 1][x] == 15)
             left_42 = (x > 0 and grid[y][x - 1] == 15)
@@ -71,20 +90,21 @@ def render_ascii(
             c_north = block_color if (is_42 or top_42) else color
             c_west = block_color if (is_42 or left_42) else color
 
-            # empezamos a acumular los colores que formaran el norte
+            # building north (upper border)
             top_line += c_corner + "  " + reset
             if cell & 1:
                 top_line += c_north + "  " + reset
-            # miramos si esta en el camino
+            # checking whether it's in the path and can be painted
             elif show_path and (
                 x, y) in route_nodes and (
                     x, y - 1) in route_nodes:
                 top_line += path_theme + "  " + reset
             else:
                 top_line += fund_color + "  " + reset
-            # hacemos lo mismo con el lado
+            # building left side and cell interior
             if cell & 8:
                 mid_line += c_west + "  " + reset
+            # checking whether it's in the path and can be painted
             elif show_path and (
                 x, y) in route_nodes and (
                     x - 1, y) in route_nodes:
@@ -92,7 +112,7 @@ def render_ascii(
             else:
                 mid_line += fund_color + "  " + reset
 
-            # miramos los bloques, entrada y salida y camino
+            # painting cell interior following priority
             if is_42:
                 mid_line += fund_42 + "  " + reset
             elif (x, y) == entry:
@@ -103,6 +123,7 @@ def render_ascii(
                 mid_line += path_theme + "  " + reset
             else:
                 mid_line += fund_color + "  " + reset
+        # painting right side
         top_line += color + "  " + reset
         if row[-1] & 2:
             mid_line += color + "  " + reset
@@ -111,7 +132,7 @@ def render_ascii(
         print(top_line)
         print(mid_line)
 
-    # añadimos el cierre de abajo y el lateral
+    # painting bottom border and right corner
     bottom_line = ""
     for cell in grid[-1]:
         bottom_line += color + "  " + reset
