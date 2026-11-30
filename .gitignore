@@ -1,0 +1,8 @@
+maze.txt
+config.txt
+maze_analyzer.py
+__pycache__
+.mypy_cache/
+.pytest_cache/
+dist/
+*.egg-info

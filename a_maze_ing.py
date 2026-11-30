@@ -10,11 +10,11 @@ import sys
 import time
 from typing import Any
 from parcer import load_config
-from maze_generator.maze_generator import MazeGenerator
+from mazegen.maze_generator import MazeGenerator
 from render import render_ascii
-from maze_generator.save_maze import save_maze
+from mazegen.save_maze import save_maze
 from themes import THEMES, THEMES_42
-from maze_generator.solve_maze import solve_maze
+from mazegen.solve_maze import solve_maze
 
 
 def animate_path(
