@@ -23,3 +23,6 @@ dev = [
 
 [tool.setuptools.packages.find]
 include = ["mazegen*"]
+
+[tool.setuptools.package-data]
+mazegen = ["README.md"]

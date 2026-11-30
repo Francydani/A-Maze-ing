@@ -11,13 +11,13 @@ all: run
 install:
 		$(PYTHON) -m venv $(VENV)
 		$(VENV_PYTHON) -m pip install build flake8 mypy
-		@echo "Virtual environment ready."
-		@echo "You could activate it manually with: source $(VENV)/bin/activate"
 		$(VENV_PYTHON) -m build
 		mv dist/mazegen-*.whl .
 		rm -rf dist *.egg-info
+		@echo "Virtual environment ready."
+		@echo "You could activate it manually with: source $(VENV)/bin/activate"
 		@echo "Package built in root directory."
-		@echo "Package usage: 'pip install mazegen-*.whl'"
+		@echo "Package usage: pip install mazegen-*.whl"
 
 run:
 		$(PYTHON) $(SCRIPT) $(CONFIG)
@@ -31,11 +31,11 @@ clean:
 		rm -rf dist *.egg-info
 
 lint:
-		$(VENV_PYTHON) -m mypy . --exclude $(VENV) --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
-		$(VENV_PYTHON) -m flake8 . --exclude=$(VENV)
+		mypy . --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
+		flake8 .
 
 lint-strict:
-		$(VENV_PYTHON) -m mypy . --exclude $(VENV) --strict
-		$(VENV_PYTHON) -m flake8 . --exclude=$(VENV)
+		mypy . --strict
+		flake8 .
 
 .PHONY: all install run debug clean lint lint-strict
