@@ -22,17 +22,41 @@ Para garantizar la eficiencia y exactitud en la resolución, A-Maze-ing implemen
 1. Clonar el repositorio y acceder al directorio del proyecto:
    ```bash
    git clone <URL_DEL_REPOSITORIO>
-   cd A-Maze-ing
+   cd name_clone
    ```
 2. Instalar dependencias (si procede) y ejecutar el programa pasando el archivo de configuración:
    ```bash
-   make run
    # directamente desde Python:
    python3 a_maze_ing.py config.txt
    ```
-3. Comprobar estilo PEP 8 y tipado estático:
+#### Comandos Útiles:
+
+El proyecto incluye un `Makefile` que compila y ejecuta el proyecto:
+
+- Ejecucion del programa:
+    ```bash
+    make run
+    ```
+
+- Ejecuta el programa principal (a_maze_ing.py) paso a paso utilizando el depurador interactivo integrado de Python (pdb).
+   ```bash
+   make debug
+   ```
+
+- Elimina los archivos y carpetas temporales:
+   ```bash
+   make clean
+   ```
+
+- Comprobar estilo PEP 8 y tipado estático:
    ```bash
    make lint
+   # Para mas estricto
+   make lint-strict
+   ```
+- Crea el entorno virtual (venv), instala las dependencias de desarrollo (build, flake8, mypy) y compila el paquete mazegen-*.whl en la raíz del proyecto.
+   ```bash
+   make install
    ```
 
 ### Controles del menú interactivo
@@ -104,11 +128,11 @@ El archivo exportado contiene:
 
 ---
 
-## **Módulo reutilizable (`mazegen`)** (**Por definir**)
+## **Módulo reutilizable (`mazegen`)** 
 
 ### Description
 
-The **Maze Generator** module contains the necessary tools to instantiate a maze object, solve it, and save it. It builds the grid and constructs the maze in it, so that the object is ready for rendering at a later point.
+The **Maze Generator** module contains the necessary tools to instantiate a maze object and solve it. It builds the grid and constructs the maze in it, so that the object is ready for rendering at a later point.
 
 ## **Instructions**
 
@@ -136,9 +160,6 @@ The MazeGenerator() class methods are as follows:
 ### Maze solution:
 The file `solve_maze.py`contains the function `solve_maze()`, which takes as arguments the grid and the entry and exit points. This function finds and saves the solution to the maze.
 
-### Saving the maze:
-The file `save_maze.py` contains the function `save_maze()`, which takes as arguments the generated maze's output file, grid, entry and exit points, and solution path. This function preserves the maze with its details.
-
 La lógica de generación y resolución está encapsulada en un paquete reutilizable e instalable (`mazegen-*.whl` en la raíz del repositorio).
 
 ### Construcción e instalación
@@ -164,7 +185,7 @@ config = {
 generator = MazeGenerator(config)
 generator.maze_maker()
 grid = generator.grid  # Matriz list[list[int]] con valores de pared (0-15)
-path = solve_maze(grid, config["ENTRY"], config["EXIT"])  # Cadena 'N', 'E', 'S', 'W'
+solve_maze(grid, config["ENTRY"], config["EXIT"])  # Cadena 'N', 'E', 'S', 'W'
 ```
 
 ---
@@ -195,9 +216,9 @@ path = solve_maze(grid, config["ENTRY"], config["EXIT"])  # Cadena 'N', 'E', 'S'
 
 - **A mejorar:** 
 
-	- Se podia haber diseñado desde el principio un Módulo de paletas y temass de color, habría evitado trabajo extra posteriormente. 
-	- En lugar de desarrollar por separado en repositorios individuales e integrar los avances manualmente, Tabajar sobre un repositorio compartido utilizando ramas por funcionalidad habria agilizado la integración.
-	- Habría sido útil implementar un conjunto de test automatizados (por ejemplo, para validar múltiples archivos `config.txt` erroneos, verificar la conectividad de los laverintos generados y comprobar el archivo de salida) habría facilitado detectar regresiones rapidamente.
+    - Se podia haber diseñado desde el principio un Módulo de paletas y temass de color, habría evitado trabajo extra posteriormente. 
+    - En lugar de desarrollar por separado en repositorios individuales e integrar los avances manualmente, Tabajar sobre un repositorio compartido utilizando ramas por funcionalidad habria agilizado la integración.
+    - Habría sido útil implementar un conjunto de test automatizados (por ejemplo, para validar múltiples archivos `config.txt` erroneos, verificar la conectividad de los laverintos generados y comprobar el archivo de salida) habría facilitado detectar regresiones rapidamente.
 
 ---
 
@@ -208,8 +229,8 @@ path = solve_maze(grid, config["ENTRY"], config["EXIT"])  # Cadena 'N', 'E', 'S'
 * [Manual Oficial de GNU Make](https://www.gnu.org/software/make/manual/make.html)
 
 * Renderizado:
-	- [Estilo de Terminal](https://xterm.codes/?utm_source=chatgpt.com&syntax=octal&lang=python&target=bg)
-	- [Para la Animacion](https://hostman.com/es/tutorials/como-usar-time-sleep-en-python/)
+    - [Estilo de Terminal](https://xterm.codes/?utm_source=chatgpt.com&syntax=octal&lang=python&target=bg)
+    - [Para la Animacion](https://hostman.com/es/tutorials/como-usar-time-sleep-en-python/)
 
 * Guía de estilo PEP 8 y documentación oficial de `flake8` y `mypy`.
 
@@ -229,7 +250,10 @@ path = solve_maze(grid, config["ENTRY"], config["EXIT"])  # Cadena 'N', 'E', 'S'
    - [Python Docstrings](https://www.geeksforgeeks.org/python/python-docstrings/)
    - [Introducción al uso de docstrings en Python](https://realpython.com/how-to-write-docstrings-in-python/)
    - [Documentar Código](https://www.luisllamas.es/python-documentar-codigo-docstrings/)
-* [Packaging](https://packaging.python.org/en/latest/tutorials/packaging-projects/)
+* [Packaging]
+    -[Packaging](https://packaging.python.org/en/latest/tutorials/packaging-projects/)
+    -[Packaging](https://labex.io/pythoncheatsheet/es/cheatsheet/packaging)
+    -[pyproject.toml](https://robot-educatif.info/es/python-packaging-pyproject/)
 
 * **Uso de IA:** Se utilizó asistencia de IA como apoyo conceptual para comprender operaciones bit a bit y estructuracion de la creacion de algoritmos, secuencias de escape ANSI para control de cursor y color en terminal y revisión de *docstrings* y normas de estilo.
 
